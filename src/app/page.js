@@ -41,43 +41,67 @@ const NAV_LINKS = [
 
 const SKILLS = {
   Languages: { icon: Code2, items: ["Java", "C", "C++", "JavaScript"] },
-  Web: { icon: Globe, items: ["HTML5", "CSS3", "React.js", "Node.js", "Express.js", "WordPress"] },
+  Web: { icon: Globe, items: ["HTML5", "CSS3", "React.js", "Next.js", "Node.js", "Express.js", "WordPress"] },
   Database: { icon: Database, items: ["MySQL", "MongoDB"] },
   Tools: { icon: Wrench, items: ["TailwindCSS", "Bootstrap", "Git"] },
 };
 
 const PROJECTS = [
   {
-    title: "Library Management System",
-    description: "A full-featured desktop application built with Java and MySQL to manage book inventory, user records, and borrowing transactions with a clean admin interface.",
-    tech: ["Java", "MySQL"],
+    title: "Velora — E-Commerce Website",
+    description: "Full-featured online store with product listings, dynamic cart (add/remove items), and a complete checkout flow built with ReactJS.",
+    tech: ["React.js"],
     color: "#3b82f6",
+    github: "https://github.com/Lakshay7118/Velora-frontend",
+    live: "https://velora-client.netlify.app/",
+  },
+  {
+    title: "Admin Panel for Velora",
+    description: "CRUD-based admin dashboard enabling administrators to manage products, users, and orders via a dynamic React interface and REST API backend.",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    color: "#8b5cf6",
+    github: "https://github.com/Lakshay7118/Velora-Admin",
+    live: "https://velora-admin.netlify.app/",
+  },
+  {
+    title: "Velora Backend",
+    description: "REST API backend powering the Velora e-commerce platform — handles authentication, product management, orders, and database operations.",
+    tech: ["Node.js", "Express.js", "MongoDB"],
+    color: "#6366f1",
+    github: "https://github.com/Lakshay7118/velora-backend",
+    live: null,
+  },
+  {
+    title: "Amazon Dashboard Panel",
+    description: "Amazon-style admin panel featuring product management, order tracking, and sales analytics — built with Next.js for server-side rendering performance.",
+    tech: ["Next.js"],
+    color: "#f59e0b",
+    github: "https://github.com/Lakshay7118/amazon",
+    live: "https://amazon-clone321.netlify.app/",
+  },
+  {
+    title: "WhatsApp Clone",
+    description: "Real-time messaging application with user authentication, live chat functionality, and persistent message history stored in MongoDB. (In Progress)",
+    tech: ["Next.js", "Node.js", "MongoDB"],
+    color: "#10b981",
     github: "#",
     live: null,
   },
   {
     title: "Clothing Store Website",
-    description: "E-commerce frontend where users can browse products, add or remove items from cart, and proceed to checkout — designed for a smooth shopping experience.",
+    description: "E-commerce clothing store with product browsing, cart management, and a streamlined checkout flow built with vanilla JavaScript.",
     tech: ["HTML5", "CSS3", "JavaScript"],
-    color: "#8b5cf6",
+    color: "#ec4899",
     github: "#",
     live: "#",
   },
   {
-    title: "Store Admin Panel",
-    description: "React-based admin dashboard with full CRUD operations — manage products, users, and orders through a dynamic and responsive interface.",
-    tech: ["React.js", "Node.js", "MongoDB"],
-    color: "#10b981",
+    title: "Library Management System",
+    description: "Desktop application to manage book inventory, user records, and borrowing/return transactions using Java and MySQL with a clean admin interface.",
+    tech: ["Java", "MySQL"],
+    color: "#ef4444",
     github: "#",
-    live: "#",
-  },
-  {
-    title: "Web Mini Games",
-    description: "Interactive browser games — Tic-Tac-Toe and Stone-Paper-Scissors — built with vanilla JS to sharpen UI logic and game-state management skills.",
-    tech: ["HTML5", "CSS3", "JavaScript"],
-    color: "#f59e0b",
-    github: "#",
-    live: "#",
+    live: null,
   },
 ];
 
@@ -892,52 +916,105 @@ useGSAP(() => {
         </h2>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {PROJECTS.map((project, i) => (
-            <motion.div
-              key={project.title}
-              className="project-card group relative p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm transition-all duration-500 overflow-hidden"
-              whileHover={{ y: -8 }}
-              style={{ transformStyle: "preserve-3d" }}
-            >
-              <div className="absolute top-0 left-0 right-0 h-1 opacity-60 transition-all duration-500 group-hover:h-2 group-hover:opacity-100"
-                style={{ background: `linear-gradient(90deg, ${project.color}40, ${project.color}, ${project.color}40)` }} />
+  {PROJECTS.map((project, i) => (
+    <motion.div
+      key={project.title}
+      className="project-card group relative p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm transition-all duration-500 overflow-hidden"
+      whileHover={{ y: -8 }}
+      style={{ transformStyle: "preserve-3d" }}
+    >
+      {/* Top color bar */}
+      <div
+        className="absolute top-0 left-0 right-0 h-1 opacity-60 transition-all duration-500 group-hover:h-2 group-hover:opacity-100"
+        style={{ background: `linear-gradient(90deg, ${project.color}40, ${project.color}, ${project.color}40)` }}
+      />
 
-              <div className="absolute -right-20 -bottom-20 w-64 h-64 rounded-full blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity duration-500"
-                style={{ background: project.color }} />
+      {/* Glow blob */}
+      <div
+        className="absolute -right-20 -bottom-20 w-64 h-64 rounded-full blur-[80px] opacity-20 group-hover:opacity-40 transition-opacity duration-500"
+        style={{ background: project.color }}
+      />
 
-              <div className="flex items-start justify-between mb-6 relative z-10">
-                <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-black shadow-lg"
-                  style={{ background: `linear-gradient(135deg, ${project.color}30, ${project.color}10)`, color: project.color, border: `1px solid ${project.color}40` }}>
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <div className="flex gap-3 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-400 ease-out">
-                  {project.github && (
-                    <motion.a whileHover={{ scale: 1.2, rotate: 10 }} href={project.github} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10">
-                      <GitBranch className="w-4 h-4" />
-                    </motion.a>
-                  )}
-                  {project.live && (
-                    <motion.a whileHover={{ scale: 1.2, rotate: -10 }} href={project.live} className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors border border-white/10">
-                      <ExternalLink className="w-4 h-4" />
-                    </motion.a>
-                  )}
-                </div>
-              </div>
-
-              <h3 className="text-2xl font-bold mb-3 relative z-10 group-hover:text-white transition-colors">{project.title}</h3>
-              <p className="text-gray-400 text-sm leading-relaxed mb-8 relative z-10 group-hover:text-gray-300 transition-colors">{project.description}</p>
-
-              <div className="flex flex-wrap gap-2 relative z-10">
-                {project.tech.map((t) => (
-                  <span key={t} className="px-3 py-1 text-xs rounded-lg font-mono font-medium"
-                    style={{ background: project.color + "15", color: project.color, border: `1px solid ${project.color}30` }}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+      <div className="flex items-start justify-between mb-6 relative z-10">
+        {/* Project number */}
+        <div
+          className="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-black shadow-lg"
+          style={{
+            background: `linear-gradient(135deg, ${project.color}30, ${project.color}10)`,
+            color: project.color,
+            border: `1px solid ${project.color}40`,
+          }}
+        >
+          {String(i + 1).padStart(2, "0")}
         </div>
+
+        {/* GitHub + Live icons — always visible, not hidden */}
+        <div className="flex gap-3">
+          {/* GitHub icon — always show, grey if placeholder */}
+          <motion.a
+            whileHover={{ scale: 1.2, rotate: 10 }}
+            href={project.github}
+            target={project.github !== "#" ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            title="GitHub Repository"
+            className={`w-10 h-10 rounded-full flex items-center justify-center border transition-colors ${
+              project.github !== "#"
+                ? "bg-white/5 border-white/10 text-gray-400 hover:text-white hover:bg-white/15 hover:border-white/30"
+                : "bg-white/[0.02] border-white/5 text-gray-600 cursor-not-allowed"
+            }`}
+          >
+            {/* Inline GitHub SVG (lucide doesn't have GitHub icon) */}
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="currentColor"
+            >
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </motion.a>
+
+          {/* Live link — only show if exists */}
+          {project.live && project.live !== "#" && (
+            <motion.a
+              whileHover={{ scale: 1.2, rotate: -10 }}
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Live Project"
+              className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/15 transition-colors border border-white/10 hover:border-white/30"
+            >
+              <ExternalLink className="w-4 h-4" />
+            </motion.a>
+          )}
+        </div>
+      </div>
+
+      <h3 className="text-2xl font-bold mb-3 relative z-10 group-hover:text-white transition-colors">
+        {project.title}
+      </h3>
+      <p className="text-gray-400 text-sm leading-relaxed mb-8 relative z-10 group-hover:text-gray-300 transition-colors">
+        {project.description}
+      </p>
+
+      <div className="flex flex-wrap gap-2 relative z-10">
+        {project.tech.map((t) => (
+          <span
+            key={t}
+            className="px-3 py-1 text-xs rounded-lg font-mono font-medium"
+            style={{
+              background: project.color + "15",
+              color: project.color,
+              border: `1px solid ${project.color}30`,
+            }}
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  ))}
+</div>
       </section>
 
       {/* ── CERTIFICATIONS ── */}
